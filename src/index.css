@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --studio-bg: #f0ece4;
+  --studio-surface: #f8f5ef;
+  --studio-mat: #e6e0d4;
+  --ink: #1f1c19;
+  --muted: #625b52;
+  --border: #d5cdc0;
+  --accent: #9f2b2b;
+  --accent-hover: #832222;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--ink);
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+/* Archival drafting mat subtle dot texture */
+.studio-mat {
+  background-color: var(--studio-mat);
+  background-image: radial-gradient(rgba(31, 28, 25, 0.11) 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
+}
+
+/* Subtle organic cotton-paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+}
+
+/* Ticket typography helpers */
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+.font-script {
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+}
+.font-condensed {
+  font-family: 'Oswald', 'Arial Narrow', Impact, sans-serif;
+}
+.font-grotesk {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+.font-ticket-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Realistic tactile ticket elevation */
+.ticket-elevation {
+  box-shadow:
+    0 24px 48px -20px rgba(24, 18, 14, 0.32),
+    0 8px 18px -8px rgba(24, 18, 14, 0.18),
+    0 1px 2px rgba(24, 18, 14, 0.12);
+}
+
+/* Scrollbar polish inside control studio */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(98, 91, 82, 0.28);
+  border-radius: 999px;
+}
+
+/* Base print normalization — specific @page size is injected dynamically by PrintSheet */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .print-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .ticket-elevation {
+    box-shadow: none !important;
+  }
+}
+
+/* Clean custom range sliders */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #d5cdc0;
+  outline: none;
+}
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid #f8f5ef;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
